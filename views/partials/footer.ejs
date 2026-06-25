@@ -1,0 +1,31 @@
+  
+  <footer class="py-4 mt-5 bg-dark border-top border-secondary border-opacity-25">
+    <div class="container text-center">
+      <p class="mb-1 text-light">© <%= new Date().getFullYear() %> <strong class="brand-text">CineFã</strong>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script>
+    // Lógica de alternância de tema (Claro / Escuro)
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleBtn = document.getElementById('theme-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          if (document.body.classList.contains('theme-dark')) {
+            document.body.classList.remove('theme-dark');
+            document.body.classList.add('theme-light');
+            localStorage.setItem('theme', 'light');
+          } else {
+            document.body.classList.remove('theme-light');
+            document.body.classList.add('theme-dark');
+            localStorage.setItem('theme', 'dark');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

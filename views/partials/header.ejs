@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'CineFã - O Portal dos Fanáticos por Cinema' %></title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Custom Core Design System & Styling -->
+  <style>
+    body {
+      --bg-body: #f5f5f5; /* Cinza claro amador */
+      --bg-card: #ffffff; /* Cards brancos puros */
+      --text-main: #000000; /* Texto em preto para contraste total */
+      --text-muted: #555555; /* Cinza escuro amador */
+      --accent-color: #0000ff; /* Azul primário como a única cor de destaque */
+      --accent-hover: #000099; /* Azul escuro no hover */
+      --border-color: #000000; /* Borda preta grossa */
+      --shadow-color: #000000; /* Sombra preta */
+      --navbar-bg: #0000ff; /* Azulão clássico */
+      --navbar-text: #ffffff; /* Links brancos */
+      --jumbotron-bg: #e6f2ff; /* Azul claro amador */
+      --btn-bg: #0000ff; /* Botões azuis */
+      --btn-text: #ffffff;
+      --btn-hover-bg: #000099;
+      --btn-hover-text: #ffffff;
+      --alert-bg: #e6f2ff;
+      --alert-text: #0000ff;
+      
+      font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', 'Comic Sans', cursive, sans-serif;
+      background-color: var(--bg-body) !important;
+      color: var(--text-main) !important;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.theme-dark {
+      --bg-body: #121212; /* Fundo preto/cinza muito escuro */
+      --bg-card: #1e1e1e; /* Cards em cinza escuro */
+      --text-main: #ffffff; /* Texto branco */
+      --text-muted: #aaaaaa; /* Cinza claro para subtítulos */
+      --accent-color: #3366ff; /* Azul mais claro para visibilidade em fundo escuro */
+      --accent-hover: #668cff; /* Azul ainda mais claro no hover */
+      --border-color: #ffffff; /* Bordas brancas no modo escuro */
+      --shadow-color: #000000; /* Sombra preta no modo escuro */
+      --navbar-bg: #0a0a0a; /* Navbar preta no modo escuro */
+      --navbar-text: #ffffff;
+      --jumbotron-bg: #1a1a2e; /* Jumbotron azul escuro/cinza */
+      --btn-bg: #3366ff;
+      --btn-text: #ffffff;
+      --btn-hover-bg: #668cff;
+      --btn-hover-text: #000000;
+      --alert-bg: #1a1a2e;
+      --alert-text: #3366ff;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Navbar Amadora */
+    .navbar {
+      background-color: var(--navbar-bg) !important;
+      border-bottom: 5px solid var(--border-color) !important; /* Borda grossa */
+    }
+    
+    .navbar-brand {
+      font-family: 'Comic Sans MS', 'Comic Neue', cursive, sans-serif;
+      font-weight: 900 !important;
+      font-size: 2.2rem !important;
+      color: #ffffff !important; /* Sempre branco na barra superior */
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
+    }
+
+    .nav-link {
+      color: var(--navbar-text) !important;
+      font-weight: bold;
+      font-size: 1.3rem;
+      border: 2px solid transparent;
+      margin: 0 10px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #ffffff !important;
+      text-decoration: underline !important;
+      border: 2px dashed #ffffff !important;
+      background-color: var(--accent-color) !important; /* Destaque em azul */
+    }
+
+    /* Botão de Alternância de Tema no estilo retro */
+    .btn-theme-toggle {
+      background-color: var(--bg-card) !important;
+      color: var(--text-main) !important;
+      border: 3px solid var(--border-color) !important;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-weight: bold;
+      padding: 5px 15px;
+      cursor: pointer;
+      border-radius: 0px !important;
+      box-shadow: 3px 3px 0px var(--shadow-color) !important;
+      transition: none !important;
+    }
+
+    .btn-theme-toggle:hover {
+      background-color: var(--accent-color) !important;
+      color: #ffffff !important;
+      box-shadow: 1px 1px 0px var(--shadow-color) !important;
+      transform: translate(2px, 2px);
+    }
+
+    /* Cards e Containers Blocados (sem cantos arredondados, bordas grossas e sombras sólidas) */
+    .card, .movie-card, .style-card {
+      background-color: var(--bg-card) !important;
+      border: 3px solid var(--border-color) !important;
+      border-radius: 0px !important;
+      box-shadow: 6px 6px 0px var(--shadow-color) !important;
+      color: var(--text-main) !important;
+      transition: none !important;
+      overflow: hidden;
+    }
+
+    .card:hover, .movie-card:hover {
+      transform: translate(-3px, -3px) !important;
+      box-shadow: 9px 9px 0px var(--shadow-color) !important;
+      border-color: var(--accent-color) !important;
+    }
+
+    /* Títulos dos Cards */
+    .card-title, .card-title text-white {
+      color: var(--accent-color) !important;
+      font-weight: bold !important;
+    }
+
+    /* Botões Amadores Marcantes */
+    .btn-custom-primary {
+      background-color: var(--btn-bg) !important;
+      border: 3px solid var(--border-color) !important;
+      color: var(--btn-text) !important;
+      font-weight: 900 !important;
+      border-radius: 0px !important;
+      box-shadow: 3px 3px 0px var(--shadow-color) !important;
+      transition: none !important;
+    }
+
+    .btn-custom-primary:hover {
+      background-color: var(--btn-hover-bg) !important;
+      color: var(--btn-hover-text) !important;
+      box-shadow: 1px 1px 0px var(--shadow-color) !important;
+      transform: translate(2px, 2px);
+    }
+
+    .btn-outline-light, .btn-outline-danger {
+      background-color: var(--bg-card) !important;
+      color: var(--text-main) !important;
+      border: 3px solid var(--border-color) !important;
+      font-weight: bold !important;
+      border-radius: 0px !important;
+      box-shadow: 3px 3px 0px var(--shadow-color) !important;
+    }
+
+    .btn-outline-light:hover, .btn-outline-danger:hover {
+      background-color: var(--accent-color) !important;
+      color: #ffffff !important;
+      box-shadow: 1px 1px 0px var(--shadow-color) !important;
+      transform: translate(2px, 2px);
+    }
+    
+    /* Jumbotron Clássico (estilo moldura) */
+    .custom-jumbotron {
+      background-color: var(--jumbotron-bg) !important;
+      border: 5px double var(--border-color) !important;
+      border-radius: 0px !important;
+      padding: 3rem 1.5rem !important;
+      margin-bottom: 2rem;
+      box-shadow: 8px 8px 0px var(--shadow-color) !important;
+    }
+
+    /* Inputs de Formulários e Dropdowns */
+    .form-control, .form-select {
+      background-color: var(--bg-card) !important;
+      color: var(--text-main) !important;
+      border: 2px solid var(--border-color) !important;
+      border-radius: 0px !important;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted) !important;
+    }
+
+    .form-control:focus, .form-select:focus {
+      background-color: var(--bg-card) !important;
+      border-color: var(--accent-color) !important;
+      box-shadow: none !important;
+    }
+
+    /* Links comuns */
+    a {
+      color: var(--accent-color);
+    }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Textos secundários e cinzas */
+    .text-gray, .text-muted, .text-opacity-75 {
+      color: var(--text-muted) !important;
+      opacity: 1 !important;
+    }
+
+    /* Cabeçalhos Coloridos com Pop amador */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--accent-color) !important;
+      font-weight: 800;
+    }
+
+    /* Marca CineFã adaptável (preto no tema claro, branco no tema escuro) */
+    .brand-text {
+      color: var(--text-main) !important;
+      text-shadow: none !important;
+    }
+
+    /* Alertas */
+    .alert {
+      border: 3px solid var(--border-color) !important;
+      border-radius: 0px !important;
+      background-color: var(--alert-bg) !important;
+      color: var(--alert-text) !important;
+      box-shadow: 4px 4px 0px var(--shadow-color) !important;
+    }
+
+    /* Rodapé Retro */
+    footer {
+      background-color: var(--navbar-bg) !important;
+      border-top: 5px solid var(--border-color) !important;
+      color: #ffffff !important;
+    }
+
+    footer p {
+      color: #ffffff !important;
+    }
+
+    footer p strong {
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.body.classList.add('theme-dark');
+      } else {
+        document.body.classList.add('theme-light');
+      }
+    })();
+  </script>
+  
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark py-3">
+      <div class="container">
+        <a class="navbar-brand" href="/">🎬 CineFã</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" id="nav-home" href="/">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" id="nav-comunidade" href="/comunidade">Comunidade</a>
+            </li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <button id="theme-toggle-btn" class="btn-theme-toggle">🌓 Tema</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>

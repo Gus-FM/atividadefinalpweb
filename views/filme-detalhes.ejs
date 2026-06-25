@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<main>
+  <!-- Banner de fundo com sobreposição gradiente -->
+  <div class="position-relative w-100" style="height: 350px; background-image: linear-gradient(180deg, rgba(15, 12, 32, 0.4) 0%, rgba(15, 12, 32, 1) 100%), url('<%= movie.bannerUrl %>'); background-size: cover; background-position: center;">
+    <div class="container h-100 d-flex align-items-end">
+      <div class="mb-4 text-shadow text-white">
+        <span class="badge bg-primary mb-2 py-2 px-3 fw-bold fs-6"><%= movie.genero %></span>
+        <h1 class="display-3 fw-bold mb-0"><%= movie.titulo %></h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="container my-5">
+    <div class="row">
+      <!-- Coluna da Esquerda: Pôster flutuante e detalhes adicionais -->
+      <div class="col-lg-4 text-center text-lg-start mb-4">
+        <img src="<%= movie.posterUrl %>" class="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-25" alt="<%= movie.titulo %>" style="max-height: 480px; width: auto; margin-top: -100px; position: relative; z-index: 10;">
+        
+        <div class="mt-4 p-4 rounded-3 border border-secondary border-opacity-25" style="background-color: var(--bg-card);">
+          <h5 class="fw-bold mb-3 border-bottom border-secondary border-opacity-25 pb-2 text-white">ℹ️ Informações Rápidas</h5>
+          <ul class="list-unstyled mb-0" style="font-size: 0.95rem; line-height: 1.8;">
+            <li><strong>Diretor:</strong> <span class="text-gray"><%= movie.diretor %></span></li>
+            <li><strong>Lançamento:</strong> <span class="text-gray"><%= movie.ano %></span></li>
+            <li><strong>Avaliação IMDb:</strong> <span class="badge bg-secondary text-white fw-bold">⭐ <%= movie.avaliacao %>/10</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Coluna da Direita: Sinopse, Elenco e Seções -->
+      <div class="col-lg-8 ps-lg-5">
+        <h2 class="fw-bold mb-3 text-white border-bottom border-secondary border-opacity-25 pb-2">Sinopse</h2>
+        <p class="fs-5 text-gray mb-4" style="line-height: 1.7; text-align: justify;">
+          <%= movie.sinopse %>
+        </p>
+
+        <h3 class="fw-bold mb-3 text-white mt-5">Elenco Principal</h3>
+        <p class="fs-6 text-gray border border-secondary border-opacity-25 p-3 rounded-3" style="background-color: var(--bg-card); line-height: 1.6;">
+          <%= movie.elenco %>
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mt-5">
+          <a href="/" class="btn btn-outline-light px-4 py-2">
+            ⬅️ Voltar ao Início
+          </a>
+          <a href="/comunidade" class="btn btn-custom-primary px-4 py-2">
+            ✍️ Escrever uma Crítica
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Destaca a aba Filmes na navbar
+  document.getElementById('nav-filmes').classList.add('active');
+</script>
+
+<%- include('partials/footer') %>
