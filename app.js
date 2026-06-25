@@ -10,7 +10,6 @@ connectDB().catch(err => {
   console.error("Aviso: Conexão inicial com o MongoDB falhou. O servidor continuará rodando. Detalhes:", err.message);
 });
 
-const apiRouter = require('./routes/api');
 const indexRouter = require('./routes/index');
 const filmesRouter = require('./routes/filmes');
 const comunidadeRouter = require('./routes/comunidade');
@@ -36,7 +35,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/api', apiRouter);
 app.use('/', indexRouter);
 app.use('/filmes', filmesRouter);
 app.use('/comunidade', comunidadeRouter);
