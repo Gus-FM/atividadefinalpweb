@@ -3,24 +3,21 @@ const router = express.Router();
 const axios = require('axios');
 require('dotenv').config();
 
-// URL base da API do .env ou fallback local
 const API_URL = process.env.API_BASE_URL || 'http://localhost:3000/api';
 
-/* GET home page. */
 router.get('/', async (req, res) => {
   try {
-    // Faz a requisição assíncrona usando Axios
+
     const response = await axios.get(`${API_URL}/movies`);
     const movies = response.data;
-    
-    res.render('index', { 
-      title: 'CineFã - O Portal dos Fanáticos por Cinema', 
-      movies: movies 
+
+    res.render('index', {
+      title: 'CineFã - O Portal dos Fanáticos por Cinema',
+      movies: movies
     });
   } catch (error) {
     console.error("Erro ao carregar filmes para a Home Page via Axios:", error.message);
-    
-    // Fallback caso a API esteja temporariamente indisponível na primeira inicialização
+
     const fallbackMovies = [
       {
         id: "1",
@@ -42,9 +39,9 @@ router.get('/', async (req, res) => {
       }
     ];
 
-    res.render('index', { 
-      title: 'CineFã - O Portal dos Fanáticos por Cinema (Modo de Segurança)', 
-      movies: fallbackMovies 
+    res.render('index', {
+      title: 'CineFã - O Portal dos Fanáticos por Cinema (Modo de Segurança)',
+      movies: fallbackMovies
     });
   }
 });

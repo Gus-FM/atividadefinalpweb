@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 
-// Mock de dados de filmes com URLs de imagens do Unsplash de alta qualidade
 const movies = [
   {
     id: "1",
@@ -12,7 +11,7 @@ const movies = [
     diretor: "Christopher Nolan",
     elenco: "Matthew McConaughey, Anne Hathaway, Jessica Chastain",
     avaliacao: 8.7,
-    posterUrl: "https://image.tmdb.org/t/p/w500/6ricSDD83BClJsFdGB6x7cM0MFQ.jpg", // Imagem espacial/futurista
+    posterUrl: "https://image.tmdb.org/t/p/w500/6ricSDD83BClJsFdGB6x7cM0MFQ.jpg",
     bannerUrl: "https://image.tmdb.org/t/p/w1280/2ssWTSVklAEc98frZUQhgtGHx7s.jpg"
   },
   {
@@ -24,7 +23,7 @@ const movies = [
     diretor: "Christopher Nolan",
     elenco: "Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page",
     avaliacao: 8.8,
-    posterUrl: "https://image.tmdb.org/t/p/w500/9e3Dz7aCANy5aRUQF745IlNloJ1.jpg", // Imagem abstrata de blocos/cidade
+    posterUrl: "https://image.tmdb.org/t/p/w500/9e3Dz7aCANy5aRUQF745IlNloJ1.jpg",
     bannerUrl: "https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg"
   },
   {
@@ -36,7 +35,7 @@ const movies = [
     diretor: "Christopher Nolan",
     elenco: "Christian Bale, Heath Ledger, Aaron Eckhart",
     avaliacao: 9.0,
-    posterUrl: "https://image.tmdb.org/t/p/w500/4lj1ikfsSmMZNyfdi8R8Tv5tsgb.jpg", // Silhueta escura e misteriosa
+    posterUrl: "https://image.tmdb.org/t/p/w500/4lj1ikfsSmMZNyfdi8R8Tv5tsgb.jpg",
     bannerUrl: "https://image.tmdb.org/t/p/w1280/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg"
   },
   {
@@ -48,7 +47,7 @@ const movies = [
     diretor: "Quentin Tarantino",
     elenco: "John Travolta, Samuel L. Jackson, Uma Thurman",
     avaliacao: 8.9,
-    posterUrl: "https://image.tmdb.org/t/p/w500/tptjnB2LDbuUWya9Cx5sQtv5hqb.jpg", // Estilo neon retro/cinema
+    posterUrl: "https://image.tmdb.org/t/p/w500/tptjnB2LDbuUWya9Cx5sQtv5hqb.jpg",
     bannerUrl: "https://image.tmdb.org/t/p/w1280/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg"
   },
   {
@@ -60,7 +59,7 @@ const movies = [
     diretor: "Denis Villeneuve",
     elenco: "Timothée Chalamet, Zendaya, Rebecca Ferguson",
     avaliacao: 8.6,
-    posterUrl: "https://image.tmdb.org/t/p/w500/8LJJjLjAzAwXS40S5mx79PJ2jSs.jpg", // Paisagem desértica dourada
+    posterUrl: "https://image.tmdb.org/t/p/w500/8LJJjLjAzAwXS40S5mx79PJ2jSs.jpg",
     bannerUrl: "https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg"
   },
   {
@@ -72,7 +71,7 @@ const movies = [
     diretor: "Denis Villeneuve",
     elenco: "Ryan Gosling, Harrison Ford, Ana de Armas",
     avaliacao: 8.0,
-    posterUrl: "https://image.tmdb.org/t/p/w500/49pANIZXRAdHUiWjjBv4vxPeqRC.jpg", // Chuva e luzes neon
+    posterUrl: "https://image.tmdb.org/t/p/w500/49pANIZXRAdHUiWjjBv4vxPeqRC.jpg",
     bannerUrl: "https://image.tmdb.org/t/p/w1280/mVr0UiqyltcfqxbAUcLl9zWL8ah.jpg"
   },
   {
@@ -293,12 +292,10 @@ const movies = [
   }
 ];
 
-// Rota GET para listar todos os filmes
 router.get('/movies', (req, res) => {
   res.json(movies);
 });
 
-// Rota GET para obter detalhes de um filme específico
 router.get('/movies/:id', (req, res) => {
   const movie = movies.find(m => m.id === req.params.id);
   if (!movie) {

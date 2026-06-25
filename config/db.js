@@ -18,10 +18,10 @@ async function connectToDatabase() {
   try {
     console.log("Conectando ao MongoDB Atlas...");
     client = new MongoClient(uri, {
-      maxPoolSize: 10, // Configurando o Connection Pool
-      serverSelectionTimeoutMS: 5000 // Evita travar indefinidamente se a URI estiver errada
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 5000
     });
-    
+
     await client.connect();
     db = client.db(dbName);
     isConnected = true;
@@ -32,7 +32,7 @@ async function connectToDatabase() {
     isConnected = false;
     db = null;
     client = null;
-    // Não rethrow para não derrubar a inicialização do app.js
+
   }
 }
 

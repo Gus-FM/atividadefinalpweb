@@ -17,7 +17,7 @@ async function connectDB() {
   try {
     if (!client) {
       client = new MongoClient(uri, {
-        maxPoolSize: 20, // Pool de conexões configurado com maxPoolSize=20
+        maxPoolSize: 20,
         serverSelectionTimeoutMS: 5000
       });
       await client.connect();
